@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Madad Al-Thaqafa Design System
+   All tokens in HSL. Cream / deep green / gold palette.
+*/
+
+@layer base {
+  :root {
+    /* Brand */
+    --background: 42 56% 95%;            /* #FBF6ED cream */
+    --foreground: 156 67% 13%;           /* deep green text */
+
+    --card: 40 60% 97%;
+    --card-foreground: 156 67% 13%;
+
+    --popover: 40 60% 97%;
+    --popover-foreground: 156 67% 13%;
+
+    --primary: 156 67% 17%;              /* #0F563D */
+    --primary-foreground: 42 56% 95%;
+
+    --secondary: 36 47% 56%;             /* gold/beige #C49A5C */
+    --secondary-foreground: 156 67% 13%;
+
+    --muted: 40 35% 88%;
+    --muted-foreground: 156 25% 28%;
+
+    --accent: 36 47% 56%;
+    --accent-foreground: 156 67% 13%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 36 38% 78%;                /* soft beige border */
+    --input: 36 38% 78%;
+    --ring: 156 67% 17%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --gold: 36 47% 56%;
+    --gold-deep: 32 45% 42%;
+    --gold-soft: 38 55% 78%;
+    --green-deep: 156 75% 12%;           /* #0B4A33 */
+    --green: 156 67% 17%;                /* #0F563D */
+    --green-soft: 156 30% 35%;
+    --paper: 42 56% 95%;
+    --paper-2: 40 50% 91%;
+    --ink: 156 67% 13%;
+
+    --gradient-paper: linear-gradient(180deg, hsl(var(--paper)) 0%, hsl(var(--paper-2)) 100%);
+    --gradient-green: linear-gradient(135deg, hsl(var(--green-deep)) 0%, hsl(var(--green)) 100%);
+    --gradient-gold:  linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-deep)) 100%);
+
+    --shadow-soft: 0 4px 14px -6px hsl(var(--green-deep) / 0.18);
+    --shadow-card: 0 8px 24px -12px hsl(var(--green-deep) / 0.22);
+    --shadow-lift: 0 18px 40px -18px hsl(var(--green-deep) / 0.32);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 156 67% 8%;
+    --foreground: 42 56% 95%;
+    --card: 156 67% 11%;
+    --card-foreground: 42 56% 95%;
+    --primary: 42 56% 95%;
+    --primary-foreground: 156 67% 13%;
+    --border: 156 30% 22%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { direction: rtl; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Tajawal', system-ui, sans-serif;
+    background-color: hsl(var(--paper));
+    background-image:
+      radial-gradient(at 8% 0%, hsl(var(--gold-soft) / 0.25) 0px, transparent 50%),
+      radial-gradient(at 92% 100%, hsl(var(--green) / 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1,h2,h3,h4 { font-family: 'Tajawal', sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+  .font-display { font-family: 'Amiri', serif; }
+}
+
+@layer components {
+  .paper-card {
+    @apply rounded-2xl bg-card border border-border;
+    box-shadow: var(--shadow-card);
+  }
+  .paper-card-hover {
+    @apply transition-all duration-300;
+  }
+  .paper-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .ornament {
+    @apply inline-flex items-center gap-3 text-secondary;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+  }
+  .stamp-frame {
+    @apply rounded-xl border-2 border-dashed border-secondary/60 bg-paper-2/60 p-2;
+  }
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground px-5 py-2.5 font-bold transition-all hover:brightness-110 hover:shadow-lg;
+  }
+  .btn-outline-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary/80 text-primary px-5 py-2.5 font-bold transition-all hover:bg-primary hover:text-primary-foreground;
+  }
+  .nav-link {
+    @apply relative font-medium text-foreground/80 transition-colors hover:text-primary;
+  }
+  .nav-link.active {
+    @apply text-primary;
+  }
+  .nav-link.active::after {
+    content: '';
+    @apply absolute -bottom-2 right-0 left-0 h-0.5 bg-primary rounded-full;
+  }
+  .divider-orn {
+    background-image: linear-gradient(90deg, transparent, hsl(var(--gold) / .6), transparent);
+    height: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
